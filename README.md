@@ -3,6 +3,11 @@
 Ports nativos de **Goody: The Remake 1.5** para Android y para consolas Linux
 con PortMaster (aarch64), hechos por **Smok**.
 
+![Goody: The Remake en juego](https://cdn.mobygames.com/screenshots/11469538-goody-the-remake-windows-policeman.png)
+
+*Captura de Goody: The Remake (Coptron Game Studio), remake freeware del
+clásico de Opera Soft.*
+
 ## El juego
 
 *Goody* (1987/1988, Opera Soft) es una videoaventura de la Edad de Oro del
