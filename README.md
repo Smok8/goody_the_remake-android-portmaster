@@ -1,4 +1,4 @@
-# Goody: The Remake — Ports Android y PortMaster
+# 🕵️ Goody: The Remake — Ports Android y PortMaster
 
 Ports nativos de **Goody: The Remake 1.5** para Android y para consolas Linux
 con PortMaster (aarch64), hechos por **Smok**.
@@ -8,7 +8,7 @@ con PortMaster (aarch64), hechos por **Smok**.
 *Captura de Goody: The Remake (Coptron Game Studio), remake freeware del
 clásico de Opera Soft.*
 
-## El juego
+## 🎩 El juego
 
 *Goody* (1987/1988, Opera Soft) es una videoaventura de la Edad de Oro del
 software español, diseñada y programada por Gonzalo (Gonzo) Suárez, con
@@ -23,7 +23,7 @@ jugabilidad, niveles y dificultad, sobre el motor Fenix/BennuGD. La
 adaptación a BennuGD2 es de SplinterGU (2011) y vive en el repositorio
 oficial de BennuGD2, en `games/Goody`.
 
-## Descargas
+## ⬇️ Descargas
 
 En la página de Releases de este repositorio:
 
@@ -32,21 +32,21 @@ En la página de Releases de este repositorio:
 - **PortMaster**: `Goody-PortMaster-aarch64.zip`, probado en Knulli y
   compatible con ROCKNIX, ArkOS, muOS y demás firmwares con PortMaster.
 
-## Instalación
+## 📦 Instalación
 
-### Android
+### 📱 Android
 Instala el APK directamente. Todo el juego va dentro de `assets/`, sin
 permisos ni carpetas externas. Mando físico reconocido directamente por
 SDL2 (cruceta, sticks y botones).
 
-### PortMaster
+### 🕹️ PortMaster
 Copia `Goody-PortMaster-aarch64.zip` en `ports/autoinstall/` de tu tarjeta
 SD y abre PortMaster en la consola para que lo instale automáticamente.
 Salida rápida con Select + Start (gptokeyb).
 
-## Características técnicas
+## ⚙️ Características técnicas
 
-### Android
+### 📱 Android
 - Compilado con Android NDK 27.0.12077973 (API 21), multiarquitectura.
 - Sin controles táctiles: pensado para consolas Android con mando.
 - Renderizado OpenGL ES 2.0 con el backend `USE_SDL2` de libbggfx
@@ -57,7 +57,7 @@ Salida rápida con Select + Start (gptokeyb).
   descomprimir, el juego arrancaba con pantalla negra y música (ver
   [BUILD-ANDROID.md](BUILD-ANDROID.md)).
 
-### PortMaster
+### 🕹️ PortMaster
 - Ejecución nativa aarch64, sin emulación.
 - Aceleración por hardware KMSDRM / GLES2, enlazando el libSDL2 y las
   librerías gráficas del propio firmware.
@@ -71,7 +71,7 @@ con pasos de compilación en [BUILD-ANDROID.md](BUILD-ANDROID.md) y
 [BUILD-PORTMASTER.md](BUILD-PORTMASTER.md), parches en `patches/` y el
 script `scripts/descomprimir-gdg.sh` para los gráficos `.gdg` en gzip.
 
-## Créditos y licencia
+## 📜 Créditos y licencia
 
 - Juego original (1987): Gonzalo Suárez / Opera Soft.
 - *Goody: The Remake*: Coptron (Coptron Game Studio) — freeware.
@@ -85,7 +85,7 @@ Proyecto de aficionados, sin ánimo de lucro y sin relación con Opera Soft ni
 Coptron. Los gráficos, música y sonido del remake pertenecen a sus autores;
 el juego es gratuito y no se puede vender.
 
-## Enlaces
+## 🔗 Enlaces
 
 - Ficha del remake: https://computeremuzone.com/ficha/95/goody-the-remake
 - Motor BennuGD2: https://github.com/SplinterGU/BennuGD2
