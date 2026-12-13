@@ -27,10 +27,14 @@ fieles de los cambios descritos allí.
 2. **Backend gráfico**: SDL_gpu dejaba pantalla negra en Adreno tras el
    cambio a pantalla completa. Se sustituyó por `USE_SDL2`, ajustando
    `g_video.c` para inicializar OpenGL ES 2.0 nativo.
-3. **Recursos**: los gráficos `.gdg` venían comprimidos en gzip y
-   `SDL_RWFromFile` los leía en crudo dentro del APK, provocando pantalla
-   negra con música. Solución: descomprimir los `.gdg` antes de empaquetar
-   en `assets/`.
+3. **Recursos .gdg descomprimidos** (paso clave): los gráficos `.gdg`
+   de `data1/` y `data2/` venían comprimidos en gzip, con la misma
+   extensión. Dentro del APK, `SDL_RWFromFile` los leía en crudo, sin
+   descomprimir, provocando pantalla negra con música. Solución:
+   descomprimir cada `.gdg` antes de empaquetar en `assets/`,
+   conservando el nombre (`gzip -dc` sobre el propio archivo; script en
+   `scripts/descomprimir-gdg.sh`). El mismo criterio se aplicó al
+   paquete PortMaster, que lleva los recursos ya descomprimidos.
 4. **Código del juego**: `Goody.prg` adaptado para consola Android,
    detección de resolución con `desktop_get_size` y mando con
    `select_joy(0)`.
@@ -66,9 +70,12 @@ fieles de los cambios descritos allí.
    (SDL2_image, SDL2_mixer, ogg, vorbis, theora, etc.); fuera libSDL2,
    GLES y libc, que aporta el firmware, para compatibilidad entre
    Knulli, ROCKNIX, ArkOS y muOS.
-5. **Control y salida**: mando nativo SDL2 (`select_joy(0)`) más gptokeyb
+5. **Recursos descomprimidos**: los `.gdg` en gzip se descomprimieron
+   antes de empaquetar, igual que en Android
+   (`scripts/descomprimir-gdg.sh`); el zip va listo para instalar.
+6. **Control y salida**: mando nativo SDL2 (`select_joy(0)`) más gptokeyb
    para salir con Select + Start.
-6. **Instalación**: zip en `ports/autoinstall/`, instalación automática
+7. **Instalación**: zip en `ports/autoinstall/`, instalación automática
    desde PortMaster. Probado en Knulli.
 
 ### Nota PortMaster (aprendida después)

@@ -16,6 +16,7 @@ Port nativo para Android de *Goody: The Remake 1.5* (Coptron Game Studio), el re
 - Escalado automático según la pantalla, sin configuración previa.
 - Control directo por mando físico (cruceta, sticks y botones) mediante SDL2. No hay controles táctiles: se juega con mando.
 - APK autocontenido, con todo el juego dentro, sin permisos ni carpetas externas.
+- Recursos gráficos `.gdg` descomprimidos dentro del APK (venían en gzip; sin descomprimir, pantalla negra con música).
 
 ### Instalación
 
@@ -51,7 +52,7 @@ Port nativo para PortMaster de *Goody: The Remake 1.5* (Coptron Game Studio), el
 - Aceleración por hardware KMSDRM / GLES2 usando el SDL2 y las librerías gráficas del propio firmware.
 - Pantalla completa automática 640x480, respetando la proporción 4:3 original en paneles 4:3 y 16:9.
 - Control nativo por mando mediante SDL2; salida rápida al menú con Select + Start.
-- Paquete autocontenido, listo para autoinstall.
+- Paquete autocontenido, listo para autoinstall, con los recursos `.gdg` ya descomprimidos.
 
 ### Instalación
 

@@ -53,6 +53,9 @@ Salida rápida con Select + Start (gptokeyb).
   (compatible Adreno, Mali, PowerVR).
 - Escalado dinámico según resolución nativa (`desktop_get_size`).
 - Control directo por mando vía SDL2 (`select_joy(0)`).
+- Recursos `.gdg` descomprimidos dentro del APK: venían en gzip y, sin
+  descomprimir, el juego arrancaba con pantalla negra y música (ver
+  [BUILD-ANDROID.md](BUILD-ANDROID.md)).
 
 ### PortMaster
 - Ejecución nativa aarch64, sin emulación.
@@ -65,7 +68,8 @@ Salida rápida con Select + Start (gptokeyb).
 
 El detalle de cómo se hizo cada port está en [COMO-SE-HIZO.md](COMO-SE-HIZO.md),
 con pasos de compilación en [BUILD-ANDROID.md](BUILD-ANDROID.md) y
-[BUILD-PORTMASTER.md](BUILD-PORTMASTER.md) y parches en `patches/`.
+[BUILD-PORTMASTER.md](BUILD-PORTMASTER.md), parches en `patches/` y el
+script `scripts/descomprimir-gdg.sh` para los gráficos `.gdg` en gzip.
 
 ## Créditos y licencia
 

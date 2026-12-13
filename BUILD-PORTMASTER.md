@@ -28,6 +28,25 @@ Linux): añadir `os_linux` a la detección de consola para saltar el
 selector de escritorio y arrancar en pantalla completa 640x480 con
 escalado 4:3 en paneles 4:3 y 16:9. Recompilar `Goody.dcb` con `bgdc`.
 
+## Recursos .gdg descomprimidos
+
+Igual que en Android, el paquete lleva los **recursos descomprimidos**:
+los gráficos `.gdg` de `data1/` y `data2/` vienen en gzip y hay que
+descomprimirlos antes de empaquetar, conservando el nombre de archivo,
+para que el motor los lea directamente:
+
+```sh
+./scripts/descomprimir-gdg.sh /ruta/al/juego
+# o a mano:
+for f in data1/*.gdg data2/*.gdg; do
+    gzip -dc "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+done
+```
+
+En Android este paso era imprescindible (pantalla negra con música si
+no); en PortMaster se aplicó el mismo criterio y el zip se entrega con
+los recursos ya descomprimidos, listos para instalar.
+
 ## Paquete PortMaster
 
 - Lanzador `Goody.sh`: exporta `LD_LIBRARY_PATH` hacia `goody/libs/` y

@@ -33,9 +33,35 @@ Reconstruido de la conversación de trabajo original (6 de diciembre de
 3. Backend gráfico final: **`USE_SDL2=1 ./build.sh android`**. Con
    SDL_gpu había pantalla negra en Adreno (viewport tras pantalla
    completa); el backend SDL2/OpenGL ES 2.0 lo resolvió.
-4. Recursos `.gdg`: descomprimir los gzip antes de empaquetar;
-   `SDL_RWFromFile` los leía en crudo dentro del APK (pantalla negra
-   con música).
+4. Recursos `.gdg`: descomprimir los gzip antes de empaquetar (ver
+   sección siguiente; sin esto, pantalla negra con música).
+
+## Recursos .gdg: hay que descomprimirlos (importante)
+
+Los gráficos `.gdg` del remake (en `data1/` y `data2/`) vienen
+**comprimidos en gzip**, aunque conservan la extensión `.gdg`. Dentro
+del APK, `SDL_RWFromFile` los leía en crudo, sin descomprimir, y el
+resultado era el síntoma clásico de este port: **pantalla negra con
+música** (el sonido cargaba, los gráficos no).
+
+La solución aplicada fue **descomprimir los `.gdg` antes de empaquetar**
+en `assets/`, conservando el mismo nombre de archivo:
+
+```sh
+# En la carpeta del juego (la que contiene data1/ y data2/):
+for f in data1/*.gdg data2/*.gdg; do
+    gzip -dc "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+done
+```
+
+O con el script incluido en este repo, que solo toca los `.gdg` cuyo
+contenido sea realmente gzip y es seguro ejecutarlo dos veces:
+
+```sh
+./scripts/descomprimir-gdg.sh /ruta/al/juego
+```
+
+Sin este paso el APK instala y suena, pero no se ve nada.
 
 ## Proyecto y APK
 
@@ -44,6 +70,7 @@ Reconstruido de la conversación de trabajo original (6 de diciembre de
 # copiar a mano los .so de cada ABI a jniLibs/<abi>/
 # convertir iconos del juego a los tamaños Android
 # assets/game.dcb  <- nombre obligatorio (core/bgdi/main.c lo busca así)
+# assets/data1, assets/data2 con los .gdg YA descomprimidos (ver arriba)
 ./gradlew assembleDebug
 ```
 
