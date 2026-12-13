@@ -1,0 +1,19 @@
+# Parche reconstruido a partir de la conversación de trabajo (6 dic 2026).
+# Base: SplinterGU/BennuGD2, modules/libbginput/i_touch.c
+# Problema: al compilar para Android con SDL2-2.32.6, el código usa
+# SDL_FINGERCANCEL, que no existe en esa versión de SDL2, y la
+# compilación falla.
+# Solución aplicada: eliminar las referencias a SDL_FINGERCANCEL
+# (rangos de eventos táctiles y el case correspondiente). El juego no
+# usa controles táctiles, así que no se pierde funcionalidad.
+--- a/modules/libbginput/i_touch.c
++++ b/modules/libbginput/i_touch.c
+@@
+-    /* rangos que incluían SDL_FINGERCANCEL: eliminados */
+@@
+-        case SDL_FINGERCANCEL:
+-            /* ... */
+-            break;
+#
+# Verificado: con este cambio el motor compila para Android (NDK
+# 27.0.12077973, API 21, 4 ABI) y el APK funciona en Retroid Pocket 5.

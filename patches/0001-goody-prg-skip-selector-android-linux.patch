@@ -1,0 +1,33 @@
+# Parche reconstruido a partir de la conversación de trabajo (6 dic 2026).
+# Base: SplinterGU/BennuGD2, games/Goody/Goody.prg
+# Problema: el selector de configuración de escritorio solo se saltaba en
+# os_switch. En Android y en Linux/PortMaster el juego quedaba esperando
+# en ese selector (pantalla negra / sin arrancar en consola).
+# Nota: Goody.prg tiene CRLF y codificación latin-1; aplicar con cuidado
+# (regex tolerante a CRLF) y no convertir el archivo entero a UTF-8.
+#
+# Cambio Android (verificado): saltar el selector también en os_android,
+# forzando pantalla completa e idioma.
+--- a/games/Goody/Goody.prg
++++ b/games/Goody/Goody.prg
+@@
+-    if (os_switch)
++    if (os_switch || os_android)
+         p_completa = 1;
+         Idioma = 1;
+     end
+#
+# Cambio PortMaster/Linux (verificado): añadir os_linux a la detección
+# de consola para saltar el lanzador de escritorio y arrancar en
+# pantalla completa 640x480 con escalado 4:3.
+--- a/games/Goody/Goody.prg
++++ b/games/Goody/Goody.prg
+@@
+-    if (os_switch || os_android)
++    if (os_switch || os_android || os_linux)
+         p_completa = 1;
+         Idioma = 1;
+     end
+#
+# Tras aplicar: recompilar el bytecode con bgdc (Goody.prg -> Goody.dcb,
+# 778085 bytes, 112 procesos en la compilación de referencia).
