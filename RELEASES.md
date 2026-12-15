@@ -1,5 +1,9 @@
 # Descripciones de release (copiar y pegar en GitHub)
 
+> Estado verificado el 2026-12-15: el repo ya tiene About y las dos
+> releases publicadas (Android y PortMaster). Este fichero queda como
+> texto de referencia para futuras releases.
+
 ## Release Android
 
 **Tag sugerido:** `android-v1.5`
@@ -73,7 +77,7 @@ Proyecto de aficionados, sin ánimo de lucro. El remake es freeware de sus autor
 
 ---
 
-## About del repo (sugerido)
+## About del repo (ya aplicado)
 
 Ports de Goody: The Remake 1.5 (Coptron) a Android y PortMaster aarch64 sobre BennuGD2. Probados en Retroid Pocket 5, AYANEO Pocket Air Mini y Knulli.
 

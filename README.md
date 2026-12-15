@@ -25,7 +25,7 @@ oficial de BennuGD2, en `games/Goody`.
 
 ## ⬇️ Descargas
 
-En la página de Releases de este repositorio:
+En la página de [Releases](../../releases) de este repositorio:
 
 - **Android**: APK nativo multiarquitectura (arm64-v8a, armeabi-v7a, x86,
   x86_64), probado en Retroid Pocket 5 y AYANEO Pocket Air Mini.
@@ -70,6 +70,20 @@ El detalle de cómo se hizo cada port está en [COMO-SE-HIZO.md](COMO-SE-HIZO.md
 con pasos de compilación en [BUILD-ANDROID.md](BUILD-ANDROID.md) y
 [BUILD-PORTMASTER.md](BUILD-PORTMASTER.md), parches en `patches/` y el
 script `scripts/descomprimir-gdg.sh` para los gráficos `.gdg` en gzip.
+
+## ✅ Estado y limitaciones
+
+- Android probado en Retroid Pocket 5 y AYANEO Pocket Air Mini;
+  PortMaster probado en Knulli (compatible en principio con ROCKNIX,
+  ArkOS y muOS, sin verificar en cada uno).
+- Sin controles táctiles en Android: se juega con mando físico.
+- Este repo contiene documentación, parches y el script de `.gdg`; no
+  contiene el juego, sus assets ni los binarios (van en las releases).
+  Los parches son reconstrucciones fieles de los cambios aplicados,
+  no diffs generados automáticamente: ver la nota en
+  [COMO-SE-HIZO.md](COMO-SE-HIZO.md).
+- Si lo pruebas, cuenta consola/firmware y qué ves en pantalla: el
+  síntoma «pantalla negra con música» apunta a `.gdg` sin descomprimir.
 
 ## 📜 Créditos y licencia
 

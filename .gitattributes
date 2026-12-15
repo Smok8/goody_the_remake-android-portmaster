@@ -2,3 +2,4 @@
 *.txt linguist-documentation
 *.sh linguist-language=Shell
 *.py linguist-language=Python
+*.patch linguist-language=Diff

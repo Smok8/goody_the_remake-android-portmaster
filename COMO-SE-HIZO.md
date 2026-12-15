@@ -92,6 +92,62 @@ que el autoinstall falle sin extraer nada.
   licencias del paquete.
 - `port.json` (version 4 fijo) y `gameinfo.xml`.
 
+## Pruebas realizadas (verificado)
+
+| Prueba | Entorno | Resultado |
+|---|---|---|
+| APK multiarquitectura (arm64-v8a, armeabi-v7a, x86, x86_64), mando SDL2, escalado por `desktop_get_size` | Retroid Pocket 5 | ✔ |
+| APK, mismo paquete | AYANEO Pocket Air Mini | ✔ (según README del port) |
+| Backend SDL_gpu | Adreno | ✘ pantalla negra tras pantalla completa → se cambió a `USE_SDL2`/GLES2 |
+| `.gdg` en gzip sin descomprimir dentro del APK | Android | ✘ pantalla negra con música → descomprimir antes de empaquetar |
+| Paquete PortMaster aarch64, autoinstall, pantalla completa 640x480, salida Select+Start | Knulli | ✔ |
+| ROCKNIX / ArkOS / muOS | — | Sin verificar uno a uno; compatibilidad por usar SDL2/GLES del firmware |
+
+## Reproducir desde cero (orden completo)
+
+1. Clonar BennuGD2 de SplinterGU; el juego vive en `games/Goody`
+   (`Goody.prg`, `data1/`, `data2/`).
+2. Compilar el motor host (`./build.sh linux`) y generar el bytecode:
+   `bgdc Goody.prg` → `Goody.dcb` (778085 bytes, 112 procesos en la
+   compilación de referencia; si tu tamaño difiere mucho, revisa que
+   el parche de `Goody.prg` está aplicado).
+3. Aplicar los parches de `patches/` (0001 selector Android/Linux,
+   0002 `SDL_FINGERCANCEL` en Android) y los ajustes GLES2 de
+   `g_shaders.h`/`g_video.c` descritos arriba.
+4. Descomprimir los `.gdg` en gzip conservando el nombre:
+   `./scripts/descomprimir-gdg.sh /ruta/al/juego` (idempotente; solo
+   toca ficheros con magic gzip `1f 8b`).
+5. Android: NDK 27.0.12077973, API 21, `./build-android-deps.sh`,
+   `USE_SDL2=1 ./build.sh android`, proyecto con
+   `create_android_project.sh Goody com.coptron.goody`, `.so` a
+   `jniLibs/<abi>/`, `assets/game.dcb` (nombre obligatorio) +
+   `assets/data1|data2` ya descomprimidos, `./gradlew assembleDebug`.
+   Detalle en [BUILD-ANDROID.md](BUILD-ANDROID.md).
+6. PortMaster: Debian Bookworm multiarch arm64,
+   `USE_SDL2=1 ./build.sh linux` cruzado a aarch64, paquete con
+   `bgdi` + 14 módulos + libs auxiliares (sin libSDL2/GLES/libc, que
+   aporta el firmware), lanzador `Goody.sh`, `port.json` con
+   `version: 4` fijo y `gameinfo.xml`; zip a `ports/autoinstall/`.
+   Detalle en [BUILD-PORTMASTER.md](BUILD-PORTMASTER.md).
+7. Verificar antes de publicar: en el APK, `unzip -l` debe mostrar
+   `assets/game.dcb` y los `.gdg` ya sin magic gzip; en el zip
+   PortMaster, `port.json` con `version` 4 y estructura
+   `Goody.sh` + carpeta del juego en la raíz del zip.
+
+## Huecos honestos de esta reconstrucción
+
+- Los ajustes de `g_shaders.h` y `g_video.c` (fuera GLEW/OpenGL de
+  escritorio, GLES2 sobre KMSDRM) están descritos pero **no** hay
+  parche en `patches/`: quien reproduzca tendrá que rehacerlos.
+- Los parches 0001/0002 son reconstrucciones a partir de la
+  conversación de trabajo, con el cambio exacto pero sin contexto de
+  líneas suficiente para `patch` a ciegas: aplicar a mano/regex
+  (ojo CRLF y latin-1 en `Goody.prg`).
+- No constan hashes/tamaños del APK ni del zip publicados; no se
+  inventan aquí. Si se regeneran, anotar MD5/SHA-256 en la release.
+- Pendiente de la conversación original: limpieza final del zip
+  PortMaster y revisión de licencias incluidas en el paquete.
+
 ## Licencias
 
 - BennuGD2: MIT (repo oficial de SplinterGU).
