@@ -1,5 +1,9 @@
 # 🕵️ Goody: The Remake — Ports Android y PortMaster
 
+📸 **Capturas del port (640×480):**
+
+![En juego](screenshots/screenshot.png)
+
 Ports nativos de **Goody: The Remake 1.5** para Android y para consolas Linux
 con PortMaster (aarch64), hechos por **Smok**.
 
